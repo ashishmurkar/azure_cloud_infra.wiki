@@ -1,18 +1,28 @@
 **_Steps to create user in Azure platform_**
 
 > Click the burger menu
+
 > Select all services
+
 > go to Identity management
+
 > click on the microsoft Intra ID
+
 > CLICK ON THE USER
+
 > Click on the add new user
+
 > Give the name and password
+
 > Tick the account enabled box
+
 > click the properties
+
 > fill the details
+
 > click the review+create
 
-User w**_ill be created_**
+User will be created
 
 **_Refer the below snapshots for better clarity_**
 
@@ -31,13 +41,21 @@ User w**_ill be created_**
 **_Steps to create group in Azure platform_**
 
 > Click the burger menu
+
 > Select all services
+
 > go to Identity management
+
 > click on the microsoft Intra ID
+
 > click on the groups
+
 > click new group
+
 > security
+
 > name & description
+
 > create 
 
 your group will be created
