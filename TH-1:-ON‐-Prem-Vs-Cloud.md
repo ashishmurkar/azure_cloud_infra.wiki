@@ -6,7 +6,7 @@
 
 **Cloud:** IT resources (compute, storage, databases, networking) are delivered over the internet by cloud providers like OCI, AWS, Azure, GCP.
 
-**## 2. Key Differences**
+## 2. Key Differences
 
 **A. Ownership & Control**
 
@@ -22,7 +22,7 @@ Cloud provider owns and manages infrastructure.
 
 Company controls only the resources it uses (compute, storage, network configuration).
 
-**## B. Cost Model**
+## B. Cost Model
 
 **On-Prem:**
 
