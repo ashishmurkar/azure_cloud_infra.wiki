@@ -37,34 +37,37 @@ Hub_NSG → Inbound Security Rules
 7️⃣ Add the below two rules
 
 **Rule 1: Add DENY Rule (Highest Priority)**
+
 Inbound Security Rules → Add
+
 Fill:
 
-**Source: IP Addresses**
-**Source IP: 192.168.0.0/24**
-**Protocol: TCP**
-**Destination Port: 8437**
-**Action: Deny**
-**Priority: 790**
-**Name: Deny-port-8437**
+> **Source: IP Addresses**
+> **Source IP: 192.168.0.0/24**
+> **Protocol: TCP**
+> **Destination Port: 8437**
+> **Action: Deny**
+> **Priority: 790**
+> **Name: Deny-port-8437**
 
 
-Click Add
+> Click Add
 
 Rule 2: Add ALLOW Rule
 
 Inbound Security Rules → Add
+
 Fill:
 
-**Source: IP Addresses**
-**Source IP: 192.168.0.0/16**
-**Protocol: TCP**
-**Destination Port: 8437**
-**Action: Allow**
-**Priority: 800**
-**Name: Allow-port-8437**
+> **Source: IP Addresses**
+> **Source IP: 192.168.0.0/16**
+> **Protocol: TCP**
+> **Destination Port: 8437**
+> **Action: Allow**
+> **Priority: 800**
+> **Name: Allow-port-8437**
 
-Click Add
+> Click Add
 
 ## Refer the below screenshots for better understanding
 
