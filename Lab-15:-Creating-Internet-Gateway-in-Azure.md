@@ -18,3 +18,4 @@ NSG allows outbound traffic
 
 No custom route overrides it
 
+<img width="827" height="818" alt="image" src="https://github.com/user-attachments/assets/3795c581-0dfb-4399-b32f-60aad8891051" />
