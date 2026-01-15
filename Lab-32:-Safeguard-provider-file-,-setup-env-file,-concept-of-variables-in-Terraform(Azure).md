@@ -60,3 +60,7 @@ variables.tf | Enables reusable infrastructure code
 <img width="1787" height="638" alt="image" src="https://github.com/user-attachments/assets/79f11342-24d0-49ae-bffc-d79b60dfed24" />
 
 <img width="1761" height="1007" alt="image" src="https://github.com/user-attachments/assets/e7a3bc3f-c457-41b4-aebc-ca5da017d9f8" />
+
+<img width="1317" height="612" alt="image" src="https://github.com/user-attachments/assets/4a9296d6-bc88-490c-80c9-a24ef28da685" />
+
+<img width="1142" height="656" alt="image" src="https://github.com/user-attachments/assets/10e3650d-8f62-4d4b-9a13-a1501e4e480d" />
