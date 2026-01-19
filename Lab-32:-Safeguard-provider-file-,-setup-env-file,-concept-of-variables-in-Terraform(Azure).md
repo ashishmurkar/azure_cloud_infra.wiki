@@ -1,61 +1,39 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1></h1><h2>Objective of this Lab</h2><p>This lab explains <strong>how and why</strong> to safeguard the Terraform provider file, configure environment variables, and use variables while working with <strong>Microsoft Azure</strong>. These practices are essential for <strong>security, reusability, automation, and enterprise-grade Terraform deployments</strong>.</p><hr><h2>1️⃣ Safeguarding the Provider File (AzureRM Provider)</h2><h3>What is the Provider File?</h3><p>The provider file (<code inline="">provider.tf</code>) defines <strong>how Terraform authenticates and communicates with Azure</strong>.</p><p>Example provider block:</p><pre><code class="language-hcl">provider "azurerm" {
-  features {}
-}
-</code></pre><p>Authentication details are <strong>never hardcoded</strong> in this file.</p><hr><h3>Why Safeguard the Provider File?</h3><p>Azure authentication uses sensitive data such as:</p><ul><li><p>Client ID</p></li><li><p>Client Secret</p></li><li><p>Subscription ID</p></li><li><p>Tenant ID</p></li></ul><p>If exposed:</p><ul><li><p>Azure resources can be created or deleted</p></li><li><p>Subscription billing can be misused</p></li></ul><hr><h3>Purpose</h3><blockquote><p>Safeguarding the provider file prevents credential leakage and ensures Terraform code remains safe to store in version control systems.</p></blockquote><hr><h2>2️⃣ Environment File Setup (<code inline="">.env</code>)</h2><h3>What is an Environment File?</h3><p>An environment file stores <strong>Azure authentication values as environment variables</strong>, separate from Terraform code.</p><p>Terraform automatically reads Azure credentials from environment variables.</p><hr><h3>Azure Environment Variables Used by Terraform</h3><pre><code class="language-text">ARM_CLIENT_ID
-ARM_CLIENT_SECRET
-ARM_SUBSCRIPTION_ID
-ARM_TENANT_ID
-</code></pre><hr><h3>Purpose</h3><blockquote><p>Environment files separate secrets from infrastructure code and allow secure automation in CI/CD pipelines.</p></blockquote><hr><h2>3️⃣ Concept of Variables in Terraform</h2><h3>What Are Variables?</h3><p>Terraform variables make code <strong>dynamic, reusable, and environment-independent</strong>.</p><p>They are used for:</p><ul><li><p>Resource names</p></li><li><p>Locations</p></li><li><p>SKU sizes</p></li><li><p>Tags</p></li></ul><hr><h3>Variable Declaration (<code inline="">variables.tf</code>)</h3><pre><code class="language-hcl">variable "location" {
-  description = "Azure region"
-  type        = string
-}
+# Safeguard Provider File in Terraform
 
-variable "resource_group_name" {
-  description = "Resource group name"
-  type        = string
-}
-</code></pre><hr><h3>Variable Usage Example</h3><pre><code class="language-hcl">location = var.location
-</code></pre><hr><h3>Purpose</h3><blockquote><p>Variables enable reuse of the same Terraform code across multiple Azure environments (Dev, QA, Prod).</p></blockquote><hr><h2>4️⃣ Step-by-Step: Secure Terraform Setup in Azure</h2><h3>Step 1: Create <code inline="">.env</code> File</h3><pre><code class="language-env">ARM_CLIENT_ID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-ARM_CLIENT_SECRET=xxxxxxxxxxxxxxxxxxxxxxxx
-ARM_SUBSCRIPTION_ID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-ARM_TENANT_ID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-</code></pre><hr><h3>Step 2: Load Environment Variables</h3><pre><code class="language-bash">export $(grep -v '^#' .env | xargs)
-</code></pre><hr><h3>Step 3: Create <code inline="">provider.tf</code></h3><pre><code class="language-hcl">provider "azurerm" {
-  features {}
-}
-</code></pre><hr><h3>Step 4: Declare Variables (<code inline="">variables.tf</code>)</h3><pre><code class="language-hcl">variable "location" {
-  type    = string
-  default = "eastus"
-}
+The Azure provider file contains important information related to authentication and subscription context. Safeguarding this file is important to prevent security risks and configuration mistakes.
 
-variable "resource_group_name" {
-  type = string
-}
-</code></pre><hr><h3>Step 5: Use Variables in Resources</h3><pre><code class="language-hcl">resource "azurerm_resource_group" "rg" {
-  name     = var.resource_group_name
-  location = var.location
-}
-</code></pre><hr><h3>Step 6: Secure Files Using <code inline="">.gitignore</code></h3><pre><code class="language-gitignore">.env
-.terraform/
-*.tfstate
-*.tfstate.backup
-</code></pre><h3>5️⃣ Final Outcome</h3><ul><li><p>Azure credentials are secured using environment variables</p></li><li><p>Provider file contains no secrets</p></li><li><p>Terraform code is reusable and automation-ready</p></li></ul><hr><h2>✅ Summary Table</h2>
-Component | Purpose
--- | --
-provider.tf | Connects Terraform to Azure securely
-.env | Stores Azure credentials securely
-variables.tf | Enables reusable infrastructure code
-.gitignore | Prevents secret leakage
+The main purpose of safeguarding the provider file is to avoid exposing sensitive identity and access details such as tenant information, subscription details, and service principal credentials. If these values are hard-coded, they can be leaked when code is shared or stored in version control.
 
-<hr><p><strong>Lab Status:</strong> ✔ Secure ✔ Enterprise-Ready ✔ Interview-Ready</p></body></html><!--EndFragment-->
-</body>
-</html>
+## Purpose of Setting Up an (.env) File 
+
+An .env file is used to store environment-specific and sensitive values outside Terraform code.
+
+In Azure, this typically includes values related to identity, subscription context, and region. Keeping these values in an environment file ensures that:
+
+Sensitive information is not exposed in Terraform files
+
+Secrets are not accidentally committed to version control
+
+
+## Concept of Variables in Terraform 
+
+Variables in Terraform are used to make infrastructure code flexible, reusable, and easy to maintain.
+
+In Azure, many values such as region, resource group names, network address ranges, and subscription-specific details change from one environment to another. Variables allow these values to be supplied externally without modifying the Terraform code itself.
+
+Using variables also reduces duplication and human errors. If a value needs to change, it can be updated in one place rather than across multiple files.
+
+Variables help Terraform code follow best practices by:
+
+Avoiding hard-coded values
+
+Supporting multi-environment deployments
+
+Making designs easier to understand and review
 
 ## Screenshots
 
-<img width="1802" height="563" alt="image" src="https://github.com/user-attachments/assets/52395be8-90f6-4dd1-ac4f-e677fe4fa5a7" />
+<img width="1630" height="917" alt="image" src="https://github.com/user-attachments/assets/940b0d50-c273-4953-a5fb-dd805b6aa9fa" />
 
 <img width="1787" height="638" alt="image" src="https://github.com/user-attachments/assets/79f11342-24d0-49ae-bffc-d79b60dfed24" />
 
