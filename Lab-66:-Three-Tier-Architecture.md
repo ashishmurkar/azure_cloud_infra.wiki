@@ -120,3 +120,10 @@ Check the firewall of the instance.
 <img width="816" height="517" alt="image" src="https://github.com/user-attachments/assets/4b86f7f4-9511-4c1e-a180-1fa7628bca29" />
 
 <img width="833" height="515" alt="image" src="https://github.com/user-attachments/assets/81a1b988-6d16-49b6-9508-cfdb8edfaf4f" />
+
+<img width="1916" height="821" alt="image" src="https://github.com/user-attachments/assets/e8ace38e-3b61-4a95-ba70-1349ccde929f" />
+
+<img width="1916" height="930" alt="image" src="https://github.com/user-attachments/assets/d49d5f66-3160-4d81-af53-5ea7977f11f4" />
+
+<img width="1911" height="813" alt="image" src="https://github.com/user-attachments/assets/8e19774d-b85c-45da-a8d1-681b8e5c6899" />
+
